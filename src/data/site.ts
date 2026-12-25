@@ -27,6 +27,7 @@ export const nav = [
   { label: "Team", href: "/team" },
   { label: "Founder", href: "/pooja" },
   { label: "Partners", href: "/partners" },
+  { label: "Brand", href: "/brand/" },
   { label: "Contact", href: "/contact/" },
 ];
 

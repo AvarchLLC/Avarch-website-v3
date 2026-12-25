@@ -1,0 +1,292 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import Icon from "../components/Icon.astro";
+import Img from "../components/Img.astro";
+import CtaBand from "../components/CtaBand.astro";
+import {
+  avarchLogos,
+  avarchPalette,
+  avarchTypography,
+  ecosystemBrands,
+  type BrandLogo,
+} from "../data/brand";
+
+const surfaceClass: Record<BrandLogo["surface"], string> = {
+  light: "bg-surface text-ink border-line",
+  dark: "bg-ink text-paper border-ink",
+  lagoon: "bg-lagoon-200 text-ink border-ink/20",
+};
+
+const isLocalImg = (src: string) => src.startsWith("/img/");
+---
+<Layout
+  title="Brand & Assets"
+  description="Official brand guidelines, Lagoon color palette, typography, and downloadable marks for Avarch and its ecosystem projects: EtherWorld, EIPsInsight, EthShala, and EIPHub."
+>
+  <PageHero
+    eyebrow="Brand & Assets"
+    title="Our visual <em>identity.</em>"
+    lead="Marks, color palettes, and official asset hubs for Avarch (Lagoon) and our ecosystem products — EtherWorld, EIPsInsight, EthShala, and EIPHub."
+  />
+
+  <!-- Quick jump bar -->
+  <nav aria-label="Brand sections" class="container-page mt-10">
+    <ul class="flex flex-wrap gap-2">
+      <li>
+        <a
+          href="#avarch"
+          class="inline-flex items-center gap-2 rounded-full border border-ink bg-lagoon-200 px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-lagoon-300"
+        >
+          <span class="size-2.5 rounded-full bg-lagoon-600" aria-hidden="true"></span>
+          Avarch (Lagoon)
+        </a>
+      </li>
+      {ecosystemBrands.map((b) => (
+        <li>
+          <a
+            href={`#${b.id}`}
+            class="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink-2 transition-colors hover:border-ink hover:bg-lagoon-100 hover:text-ink"
+          >
+            <span
+              class="size-2.5 rounded-full border border-ink/20"
+              style={`background-color: ${b.palette[1]?.hex ?? b.palette[0].hex}`}
+              aria-hidden="true"
+            ></span>
+            {b.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <!-- Avarch (Lagoon) -->
+  <section id="avarch" class="container-page mt-20 scroll-mt-24">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeader
+        eyebrow="Parent Studio · Lagoon Theme"
+        title="Avarch <em>Brand Kit</em>"
+        lead="Avarch uses the Lagoon palette — cool green-tinted paper, deep teal ink, and soft lagoon fills with a sparing peach highlight."
+      />
+      <a
+        href="/colours/"
+        class="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink-2 transition-colors hover:border-ink hover:bg-lagoon-100 hover:text-ink"
+      >
+        View Lagoon palette <Icon name="arrow-up-right" size={15} />
+      </a>
+    </div>
+
+    <!-- Logo marks -->
+    <div class="mt-12">
+      <h3 class="font-mono text-xs uppercase tracking-[0.12em] text-muted">Logo marks</h3>
+      <ul data-reveal-group class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {avarchLogos.map((logo) => (
+          <li class="card flex flex-col overflow-hidden">
+            <div class:list={["grid aspect-[4/3] place-items-center border-b p-8", surfaceClass[logo.surface]]}>
+              <Img src={logo.src} alt={logo.label} w={200} class="max-h-24 w-auto object-contain" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between gap-4 p-4">
+              <p class="text-sm font-medium text-ink">{logo.label}</p>
+              {logo.downloadHref && (
+                <a
+                  href={logo.downloadHref}
+                  download
+                  class="inline-flex items-center justify-between rounded-xl border border-line bg-paper px-3.5 py-2 font-mono text-xs font-medium text-ink-2 transition-colors hover:border-ink hover:bg-lagoon-100 hover:text-ink"
+                >
+                  <span>Download PNG</span>
+                  <Icon name="arrow-down" size={14} />
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Lagoon Color Palette -->
+    <div class="mt-14">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="font-mono text-xs uppercase tracking-[0.12em] text-muted">Lagoon color palette</h3>
+        <p class="text-xs text-muted">Click any swatch to copy its hex code.</p>
+      </div>
+      <ul data-reveal-group class="mt-4 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        {avarchPalette.map((swatch) => (
+          <li>
+            <button
+              type="button"
+              data-copy-hex={swatch.hex}
+              class="card flex w-full items-center gap-4 p-3.5 text-left transition-all hover:border-ink hover:bg-lagoon-50"
+            >
+              <span
+                class="size-12 shrink-0 rounded-xl border border-ink/15 shadow-xs"
+                style={`background-color: ${swatch.hex}`}
+                aria-hidden="true"
+              ></span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-semibold text-ink">{swatch.name}</span>
+                <span class="block font-mono text-xs text-lagoon-800" data-hex-label={swatch.hex}>
+                  {swatch.hex}
+                </span>
+                <span class="block truncate text-xs text-muted">{swatch.role}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Typography -->
+    <div class="mt-14">
+      <h3 class="font-mono text-xs uppercase tracking-[0.12em] text-muted">Typography</h3>
+      <div data-reveal-group class="mt-4 grid gap-5 lg:grid-cols-3">
+        {avarchTypography.map((t) => (
+          <div class="card flex flex-col justify-between p-6">
+            <div>
+              <p class="font-mono text-xs text-lagoon-800">{t.name}</p>
+              <p class="mt-1 text-xs text-muted">{t.role}</p>
+            </div>
+            <p class:list={["mt-6 text-2xl leading-snug text-ink", t.className]}>{t.sample}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ecosystem Brands -->
+  <section class="mt-28 border-y border-line bg-surface py-20">
+    <div class="container-page">
+      <SectionHeader
+        eyebrow="Ecosystem"
+        title="Product &amp; community <em>brands</em>"
+        lead="Each Avarch initiative maintains its own visual identity and dedicated asset hub."
+      />
+
+      <div class="mt-14 space-y-12">
+        {ecosystemBrands.map((brand) => (
+          <article id={brand.id} class="card scroll-mt-24 overflow-hidden bg-paper/40 p-6 sm:p-10">
+            <div class="flex flex-wrap items-start justify-between gap-6">
+              <div class="max-w-2xl">
+                <p class="eyebrow">{brand.category}</p>
+                <h3 class="display mt-3 text-4xl sm:text-5xl">{brand.name}</h3>
+                <p class="mt-3 text-lg text-ink-2">{brand.tagline}</p>
+                <p class="mt-2 text-sm text-muted">{brand.description}</p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a href={brand.kitUrl} target="_blank" rel="noopener" class="btn btn-primary !py-2.5 text-sm">
+                  {brand.kitLabel} <Icon name="arrow-up-right" size={16} />
+                </a>
+                <a href={brand.siteUrl} target="_blank" rel="noopener" class="btn btn-ghost !py-2.5 text-sm">
+                  Visit site <Icon name="link" size={15} />
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_1.3fr]">
+              <!-- Logos -->
+              <div>
+                <p class="font-mono text-xs uppercase tracking-[0.12em] text-muted">Marks &amp; lockups</p>
+                <div class="mt-3 grid gap-4 sm:grid-cols-2">
+                  {brand.logos.map((logo) => (
+                    <div class="overflow-hidden rounded-2xl border border-line bg-surface">
+                      <div class:list={["grid aspect-[16/10] place-items-center p-5", surfaceClass[logo.surface]]}>
+                        {isLocalImg(logo.src) ? (
+                          <Img src={logo.src} alt={logo.label} w={220} class="max-h-16 w-auto object-contain" />
+                        ) : (
+                          <img
+                            src={logo.src}
+                            alt={logo.label}
+                            loading="lazy"
+                            class="max-h-16 w-auto object-contain"
+                          />
+                        )}
+                      </div>
+                      <p class="border-t border-line px-3.5 py-2.5 text-xs text-muted">{logo.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Palette -->
+              <div>
+                <p class="font-mono text-xs uppercase tracking-[0.12em] text-muted">Color palette</p>
+                <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+                  {brand.palette.map((swatch) => (
+                    <li>
+                      <button
+                        type="button"
+                        data-copy-hex={swatch.hex}
+                        class="flex w-full items-center gap-3.5 rounded-2xl border border-line bg-surface p-3 text-left transition-all hover:border-ink hover:bg-lagoon-50"
+                      >
+                        <span
+                          class="size-10 shrink-0 rounded-lg border border-ink/15"
+                          style={`background-color: ${swatch.hex}`}
+                          aria-hidden="true"
+                        ></span>
+                        <span class="min-w-0 flex-1">
+                          <span class="block text-sm font-semibold text-ink">{swatch.name}</span>
+                          <span class="block font-mono text-xs text-lagoon-800" data-hex-label={swatch.hex}>
+                            {swatch.hex}
+                          </span>
+                          <span class="block truncate text-xs text-muted">{swatch.role}</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Usage guidelines -->
+  <section class="container-page mt-24">
+    <div data-reveal class="grid gap-10 rounded-[1.75rem] border border-line bg-paper-2/60 p-8 sm:p-10 md:grid-cols-[0.9fr_1.4fr]">
+      <div>
+        <p class="eyebrow">Guidelines</p>
+        <h2 class="display mt-3 text-3xl">Using our marks</h2>
+        <p class="mt-3 text-ink-2">
+          Keep clear space around each mark and preserve its proportions and official colors.
+        </p>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 text-sm text-ink-2">
+        <li class="rounded-2xl border border-line bg-surface p-5">
+          <p class="font-semibold text-ink">Do</p>
+          <p class="mt-1.5">Use high-contrast pairings (dark mark on light paper, light or lagoon mark on dark ink) and link back to the official project.</p>
+        </li>
+        <li class="rounded-2xl border border-line bg-surface p-5">
+          <p class="font-semibold text-ink">Don't</p>
+          <p class="mt-1.5">Stretch, recolor, add drop shadows to the marks, or use ecosystem logos to imply endorsement without permission.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Need high-res vectors or press assets?"
+    body="Reach out if you need custom lockups, print-ready SVGs, or co-branding approval for an event or publication."
+  />
+</Layout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-hex]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const hex = btn.getAttribute("data-copy-hex");
+      const label = btn.querySelector<HTMLElement>("[data-hex-label]");
+      if (!hex || !label) return;
+      try {
+        await navigator.clipboard.writeText(hex);
+        const original = label.textContent;
+        label.textContent = `Copied ${hex}`;
+        setTimeout(() => {
+          label.textContent = original;
+        }, 1200);
+      } catch {
+        // Clipboard unavailable
+      }
+    });
+  });
+</script>

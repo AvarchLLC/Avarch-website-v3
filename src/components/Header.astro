@@ -25,7 +25,7 @@ const isActive = (href: string) => {
             <a
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              class="block rounded-full px-4 py-1.5 text-sm text-ink-2 transition-colors hover:bg-lagoon-100 hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-paper"
+              class="block rounded-full px-3 py-1.5 text-sm text-ink-2 transition-colors hover:bg-lagoon-100 hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-paper lg:px-4"
             >
               {item.label}
             </a>

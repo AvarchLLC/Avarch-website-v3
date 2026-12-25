@@ -26,6 +26,7 @@ export default defineConfig({
     '/etherworld.html': '/projects/etherworld',
     '/blockaction.html': '/projects/blockaction',
     '/associate-partner.html': '/partners',
+    '/branding': '/brand/',
     '/contact.html': '/contact/',
   },
 
